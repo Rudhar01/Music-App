@@ -67,7 +67,7 @@ from database import engine
 
 app = FastAPI()
 
-@app.get("/check-db")
+@router.get("/check-db")
 def check_db():
     with engine.connect() as conn:
         row = conn.execute(
