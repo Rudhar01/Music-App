@@ -60,22 +60,3 @@ def current_user_data(db: Session=Depends(get_db),
         raise HTTPException(404, 'User not found!')
     
     return user
-
-from fastapi import FastAPI
-from sqlalchemy import text
-from database import engine
-
-app = FastAPI()
-
-@router.get("/check-db")
-def check_db():
-    with engine.connect() as conn:
-        row = conn.execute(
-            text("SELECT current_database(), inet_server_addr(), inet_server_port();")
-        ).fetchone()
-        
-        return {
-            "database": row[0],
-            "host": str(row[1]),  # str() converts IPv4Address objects so JSON doesn't crash
-            "port": row[2]
-        }
