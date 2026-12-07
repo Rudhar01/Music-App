@@ -1,5 +1,10 @@
 from fastapi import HTTPException, Header
 import jwt
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+secret_key = os.getenv('SECRET_KEY')
 
 def auth_middleware(x_auth_token = Header()):
     try:
@@ -7,7 +12,7 @@ def auth_middleware(x_auth_token = Header()):
         if not x_auth_token:
             raise HTTPException(401, 'No auth token, access denied!')
         # decode the token
-        verified_token = jwt.decode(x_auth_token, 'password_key', ['HS256'])
+        verified_token = jwt.decode(x_auth_token, secret_key, ['HS256'])
 
         if not verified_token:
             raise HTTPException(401, 'Token verification failed, authorization denied!')
